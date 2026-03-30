@@ -23,36 +23,30 @@ public class GildedRose
             var isSulfuras = item.Name == SulfurasItemName;
             var isBackstage = item.Name == BackstagePassItemName;
 
-            if (!isAgedBrie
-                && !isBackstage
-                && item.Quality > 0
-                && !isSulfuras)
+            if (isSulfuras)
             {
+                continue;
+            }
 
-                item.Quality = item.Quality - 1;
+            if (!isAgedBrie && !isBackstage && !isSulfuras)
+            {
+                DecreaseQuality(item);
             }
             else
             {
-                if (item.Quality < 50)
+                IncreaseQuality(item);
+
+                if (isBackstage)
                 {
-                    item.Quality = item.Quality + 1;
-
-                    if (isBackstage)
+                    if (item.SellIn < 11)
                     {
-                        if (item.SellIn < 11
-                            && item.Quality < 50)
-                        {
-                            item.Quality = item.Quality + 1;
-                        }
-
-                        if (item.SellIn < 6
-                            && item.Quality < 50)
-                        {
-                            item.Quality = item.Quality + 1;
-                        }
-
+                        IncreaseQuality(item);
                     }
 
+                    if (item.SellIn < 6)
+                    {
+                        IncreaseQuality(item);
+                    }
                 }
             }
 
@@ -63,28 +57,36 @@ public class GildedRose
 
             if (item.SellIn < 0)
             {
-                if (!isAgedBrie)
+                if (isAgedBrie)
                 {
-                    if (!isBackstage)
-                    {
-                        if (item.Quality > 0 && !isSulfuras)
-                        {
-                            item.Quality = item.Quality - 1;
-                        }
-                    }
-                    else
-                    {
-                        item.Quality = item.Quality - item.Quality;
-                    }
+                    IncreaseQuality(item);
                 }
-                else
+                else if (isBackstage)
                 {
-                    if (item.Quality < 50)
-                    {
-                        item.Quality = item.Quality + 1;
-                    }
+                    ResetQuality(item);
+                }
+                else if (!isSulfuras)
+                {
+                    DecreaseQuality(item);
                 }
             }
         }
+    }
+
+    private void DecreaseQuality(Item item, int amount = 1)
+    {
+        var decreasedQuality = item.Quality - amount;
+        item.Quality = decreasedQuality >= 0 ? decreasedQuality : 0;
+    }
+
+    private void IncreaseQuality(Item item, int amount = 1)
+    {
+        var increasedQuality = item.Quality + amount;
+        item.Quality = increasedQuality <= 50 ? increasedQuality : 50;
+    }
+
+    private void ResetQuality(Item item)
+    {
+        item.Quality = 0;
     }
 }
