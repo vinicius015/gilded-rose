@@ -1,17 +1,88 @@
-﻿using Xunit;
+﻿using GildedRoseKata;
 using System.Collections.Generic;
-using GildedRoseKata;
+using Xunit;
 
 namespace GildedRoseTests;
 
 public class GildedRoseTest
 {
+    private static readonly string CommonItemName = "+5 Dexterity Vest";
+    private static readonly string AgedBrieItemName = "Aged Brie";
+    private static readonly string SulfurasItemName = "Sulfuras, Hand of Ragnaros";
+
     [Fact]
-    public void foo()
+    public void UpdateQuality_NormalItem_DecreasesQualityByOne()
     {
-        IList<Item> Items = new List<Item> { new Item { Name = "foo", SellIn = 0, Quality = 0 } };
-        GildedRose app = new GildedRose(Items);
-        app.UpdateQuality();
-        Assert.Equal("fixme", Items[0].Name);
+        IList<Item> Items =
+        [
+            new() {
+                Name = "Normal Item",
+                SellIn = 20,
+                Quality = 32
+            }
+        ];
+        GildedRose gildedRose = new(Items);
+
+        gildedRose.UpdateQuality();
+
+        Assert.Equal(19, Items[0].SellIn);
+        Assert.Equal(31, Items[0].Quality);
+    }
+
+    [Fact]
+    public void UpdateQuality_ExpiredNormalItem_DecreasesQualityByTwo()
+    {
+        IList<Item> Items =
+        [
+            new() {
+                Name = "Normal Item",
+                SellIn = 0,
+                Quality = 10
+            }
+        ];
+        GildedRose gildedRose = new(Items);
+
+        gildedRose.UpdateQuality();
+
+        Assert.Equal(-1, Items[0].SellIn);
+        Assert.Equal(8, Items[0].Quality);
+    }
+
+    [Fact]
+    public void UpdateQuality_AgedBrieItem_IncreasesQualityByOne()
+    {
+        IList<Item> Items =
+        [
+            new() {
+                Name = "Aged Brie",
+                SellIn = 10,
+                Quality = 14
+            }
+        ];
+        GildedRose gildedRose = new(Items);
+
+        gildedRose.UpdateQuality();
+
+        Assert.Equal(9, Items[0].SellIn);
+        Assert.Equal(15, Items[0].Quality);
+    }
+
+    [Fact]
+    public void UpdateQuality_Sulfuras_DoesNotChangeQualityOrSellIn()
+    {
+        IList<Item> Items =
+        [
+            new() {
+                Name = "Sulfuras, Hand of Ragnaros",
+                SellIn = 20,
+                Quality = 80
+            }
+        ];
+        GildedRose gildedRose = new(Items);
+
+        gildedRose.UpdateQuality();
+
+        Assert.Equal(20, Items[0].SellIn);
+        Assert.Equal(80, Items[0].Quality);
     }
 }
