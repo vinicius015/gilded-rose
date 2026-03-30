@@ -19,58 +19,79 @@ public class GildedRose
     {
         foreach (var item in Items)
         {
-            var isAgedBrie = item.Name == AgedBrieItemName;
-            var isSulfuras = item.Name == SulfurasItemName;
-            var isBackstage = item.Name == BackstagePassItemName;
-
-            if (isSulfuras)
-            {
-                continue;
-            }
-
-            if (!isAgedBrie && !isBackstage && !isSulfuras)
-            {
-                DecreaseQuality(item);
-            }
-            else
-            {
-                IncreaseQuality(item);
-
-                if (isBackstage)
-                {
-                    if (item.SellIn < 11)
-                    {
-                        IncreaseQuality(item);
-                    }
-
-                    if (item.SellIn < 6)
-                    {
-                        IncreaseQuality(item);
-                    }
-                }
-            }
-
-            if (!isSulfuras)
-            {
-                item.SellIn = item.SellIn - 1;
-            }
-
-            if (item.SellIn < 0)
-            {
-                if (isAgedBrie)
-                {
-                    IncreaseQuality(item);
-                }
-                else if (isBackstage)
-                {
-                    ResetQuality(item);
-                }
-                else if (!isSulfuras)
-                {
-                    DecreaseQuality(item);
-                }
-            }
+            UpdateItem(item);
         }
+    }
+
+    private void UpdateItem(Item item)
+    {
+        if (item.Name == SulfurasItemName)
+        {
+            return;
+        }
+
+        if (item.Name == AgedBrieItemName)
+        {
+            UpdateAgedBrie(item);
+            return;
+        }
+
+        if (item.Name == BackstagePassItemName)
+        {
+            UpdateBackstagePass(item);
+            return;
+        }
+
+        UpdateNormalItem(item);
+    }
+
+    private void UpdateNormalItem(Item item)
+    {
+        DecreaseQuality(item);
+        DecreaseSellIn(item);
+
+        if (item.SellIn < 0)
+        {
+            DecreaseQuality(item);
+        }
+    }
+
+    private void UpdateAgedBrie(Item item)
+    {
+        IncreaseQuality(item);
+        DecreaseSellIn(item);
+
+        if (item.SellIn < 0)
+        {
+            IncreaseQuality(item);
+        }
+    }
+
+    private void UpdateBackstagePass(Item item)
+    {
+        IncreaseQuality(item);
+
+        if (item.SellIn < 11)
+        {
+            IncreaseQuality(item);
+        }
+
+        if (item.SellIn < 6)
+        {
+            IncreaseQuality(item);
+        }
+
+        DecreaseSellIn(item);
+
+        if (item.SellIn < 0)
+        {
+            ResetQuality(item);
+        }
+    }
+
+    private void DecreaseSellIn(Item item)
+    {
+        item.SellIn = item.SellIn - 1;
     }
 
     private void DecreaseQuality(Item item, int amount = 1)
