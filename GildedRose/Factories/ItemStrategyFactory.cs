@@ -1,4 +1,7 @@
-﻿namespace GildedRoseKata;
+﻿using GildedRoseKata.Models;
+using GildedRoseKata.Strategies;
+
+namespace GildedRoseKata.Factories;
 
 public class ItemStrategyFactory
 {

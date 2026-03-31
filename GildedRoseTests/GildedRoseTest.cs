@@ -1,4 +1,5 @@
 ﻿using GildedRoseKata;
+using GildedRoseKata.Models;
 using System.Collections.Generic;
 using Xunit;
 

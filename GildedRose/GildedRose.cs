@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using GildedRoseKata.Factories;
+using GildedRoseKata.Models;
+using System.Collections.Generic;
 
 namespace GildedRoseKata;
 

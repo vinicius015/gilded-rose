@@ -1,4 +1,6 @@
-﻿namespace GildedRoseKata;
+﻿using GildedRoseKata.Models;
+
+namespace GildedRoseKata.Strategies;
 
 public abstract class ItemStrategyBase : IItemStrategy
 {
